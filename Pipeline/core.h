@@ -94,9 +94,13 @@ public:
 	ID3D12RootSignature* rootSignature;
 
 
-
 	void init(HWND hwnd, int _width, int _height)     // handle to window and width and height of window
 	{
+		ID3D12Debug1* debug;
+		D3D12GetDebugInterface(IID_PPV_ARGS(&debug));
+		debug->EnableDebugLayer();
+		debug->Release();
+	
 		// Enumerate adapters
 		IDXGIAdapter1* adapterf;
 		std::vector<IDXGIAdapter1*> adapters;            // stores all adapters on the system
@@ -243,8 +247,6 @@ public:
 		scissorRect.top = 0;
 		scissorRect.right = _width;
 		scissorRect.bottom = _height;
-		
-		// Updae Root Signature
 
 		std::vector<D3D12_ROOT_PARAMETER> parameters;
 		D3D12_ROOT_PARAMETER rootParameterCBVS;
@@ -261,6 +263,7 @@ public:
 		rootParameterCBPS.ShaderVisibility = D3D12_SHADER_VISIBILITY_PIXEL;
 		parameters.push_back(rootParameterCBPS);
 
+		// Update Root Signature description
 		D3D12_ROOT_SIGNATURE_DESC desc = {};
 		desc.NumParameters = parameters.size();
 		desc.pParameters = &parameters[0];
@@ -314,7 +317,7 @@ public:
 		D3D12_CPU_DESCRIPTOR_HANDLE renderTargetViewHandle = backbufferHeap -> GetCPUDescriptorHandleForHeapStart();
 		unsigned int renderTargetViewDescriptorSize = device -> GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_RTV);
 		renderTargetViewHandle.ptr += frameIndex * renderTargetViewDescriptorSize;
-
+		resetCommandList();
 		Barrier::add(backbuffers[frameIndex], D3D12_RESOURCE_STATE_PRESENT, D3D12_RESOURCE_STATE_RENDER_TARGET, getCommandList());
 		getCommandList()->OMSetRenderTargets(1, &renderTargetViewHandle, FALSE, &dsvHandle);
 		float color[4];                    // colour of screen, currently blue

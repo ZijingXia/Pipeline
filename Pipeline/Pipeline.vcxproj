@@ -123,14 +123,22 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="GraphicsMain.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="Mesh.h" />
+    <ClCompile Include="Prim_Vertex.h" />
+    <ClCompile Include="ScreenSpaceTriangle.h" />
     <ClCompile Include="window.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="ConstantBufferClass.h" />
     <ClInclude Include="core.h" />
+    <ClInclude Include="Cube.h" />
     <ClInclude Include="GamesEngineeringBase.h" />
     <ClInclude Include="maths.h" />
     <ClInclude Include="PipeLineState.h" />
+    <ClInclude Include="Plane.h" />
+    <ClInclude Include="Shader.h" />
+    <ClInclude Include="Static_Vertex.h" />
     <ClInclude Include="window.h" />
   </ItemGroup>
   <ItemGroup>
